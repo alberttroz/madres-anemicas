@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-warm-50 text-warm-800;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .dark body {
+    @apply bg-warm-900 text-warm-100;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-3xl shadow-md p-6 transition-all duration-300;
+  }
+
+  .dark .card {
+    @apply bg-warm-800;
+  }
+
+  .btn-primary {
+    @apply bg-blush-400 text-white font-semibold px-6 py-3 rounded-full shadow-md hover:bg-blush-500 transition-all duration-200 hover:shadow-lg active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-blush-500 font-semibold px-6 py-3 rounded-full border-2 border-blush-300 hover:bg-blush-50 transition-all duration-200 active:scale-95;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-warm-800 dark:text-warm-100;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-warm-500 dark:text-warm-300 leading-relaxed;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-warm-100; }
+::-webkit-scrollbar-thumb { @apply bg-blush-300 rounded-full; }
